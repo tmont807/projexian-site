@@ -9,7 +9,6 @@ SITE_URL = os.environ.get("SITE_URL", "https://projexian.com").rstrip("/")
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; "
        "connect-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests")
 EMAIL = "tyler@projexian.com"
-PHONE = "630-888-8182"
 FORM_ACTION = "https://formsubmit.co/e5dd4572fbddccd0c37788c16b9b27ad"  # FormSubmit alias for tyler@projexian.com
 
 NAV = [("index.html", "Home"), ("about.html", "About Us"), ("services.html", "Services"),
@@ -34,7 +33,7 @@ def page(fn, title, desc, body, extra_head="", extra_js="", sub=False, noindex=F
     base = '<base href="../">' if sub else ""
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Projexian LLC", "url": SITE_URL,
-          "email": EMAIL, "telephone": "+1-" + PHONE}
+          "email": EMAIL}
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -71,7 +70,7 @@ def page(fn, title, desc, body, extra_head="", extra_js="", sub=False, noindex=F
   <div class="top">
     <div><a class="logo" href="index.html">{LOGO}</a><p class="tag">Government contracting, business development and opportunity intelligence.</p></div>
     <div><h2 class="fh">Firm</h2><ul><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="industries.html">Industries</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="lead-generation.html">Lead Generation</a></li><li><a href="partners.html">Partner Network</a></li></ul></div>
-    <div><h2 class="fh">Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:+1{PHONE.replace('-', '')}">{PHONE}</a></li></ul></div>
+    <div><h2 class="fh">Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
     <div><h2 class="fh">Registration</h2><ul><li>SAM.gov · Active</li><li>UEI MAVQJ6NPEL59</li><li>CAGE 25TN9</li><li><a href="assets/projexian-capabilities-statement.pdf">Capabilities statement</a></li></ul></div>
   </div>
   <div class="bot"><span>© 2026 Projexian LLC. All rights reserved.</span><span class="disc">Projexian LLC is a private company. It is not affiliated with, and is not endorsed by, any government agency. Photographs are illustrative and do not depict Projexian projects. <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy</a> · <a href="accessibility.html">Accessibility</a> · <a href="credits.html">Photo credits</a></span></div>
@@ -528,7 +527,7 @@ def build():
   <div class="leader solo rv">
     <div><h3 class="h3">Tyler Montgomery</h3><div class="label" style="margin-top:10px">Founder</div>
       <p class="body" style="margin-top:22px">Tyler founded Projexian to help businesses compete for government work with better information and stronger relationships. He leads the firm's contracting, business development and research work, and is the point of contact for clients, partners and contracting officers.</p>
-      <div style="margin-top:30px;display:flex;gap:24px;flex-wrap:wrap"><a class="link" href="mailto:{EMAIL}">{EMAIL} <span class="ar"></span></a><a class="link" href="tel:+1{PHONE.replace('-', '')}">{PHONE} <span class="ar"></span></a></div>
+      <div style="margin-top:30px;display:flex;gap:24px;flex-wrap:wrap"><a class="link" href="mailto:{EMAIL}">{EMAIL} <span class="ar"></span></a></div>
     </div>
   </div>
 </div></section>
@@ -574,7 +573,7 @@ def build():
 </div></section>
 <section class="sec" id="inquiry"><div class="wrap formwrap">
   <div class="rv"><div class="label"><span class="n">03</span>Inquiry</div><h2 class="h2" style="margin-top:18px">Request lead generation <em>information.</em></h2><p class="body" style="margin-top:18px">Tell us about your business and the customers you want to reach. We will reply within one business day.</p>
-    <div class="side-info" style="margin-top:34px"><div><div class="k">Email</div><div class="v"><a href="mailto:{EMAIL}">{EMAIL}</a></div></div><div><div class="k">Phone</div><div class="v"><a href="tel:+1{PHONE.replace('-', '')}">{PHONE}</a></div></div></div></div>
+    <div class="side-info" style="margin-top:34px"><div><div class="k">Email</div><div class="v"><a href="mailto:{EMAIL}">{EMAIL}</a></div></div></div></div>
   <form class="f rv" action="{FORM_ACTION}" method="POST">
     {form_hidden("Lead generation inquiry · projexian.com")}
     <div class="fld"><label for="lg-name">Full name <i>*</i></label><input id="lg-name" name="Full name" autocomplete="name" required></div>
@@ -607,7 +606,6 @@ def build():
   <div class="rv">
     <div class="side-info">
       <div><div class="k">Email</div><div class="v"><a href="mailto:{EMAIL}">{EMAIL}</a></div></div>
-      <div><div class="k">Phone</div><div class="v"><a href="tel:+1{PHONE.replace('-', '')}">{PHONE}</a></div></div>
       <div><div class="k">Registration</div><div class="v" style="font-size:20px">UEI MAVQJ6NPEL59 · CAGE 25TN9</div></div>
     </div>
     <a class="link" style="margin-top:28px" href="assets/projexian-capabilities-statement.pdf">Download capabilities statement <span aria-hidden="true">↓</span></a>
@@ -634,7 +632,7 @@ def build():
 <div class="wrap"><div class="phead" style="min-height:60vh">
   <div class="label">Received</div>
   <h1 class="display">Thank you. <em>We'll be in touch.</em></h1>
-  <p class="body">Your inquiry reached our team. We reply within one business day. If it's urgent, call 630-888-8182.</p>
+  <p class="body">Your inquiry reached our team. We reply within one business day. If it's urgent, email us and put URGENT in the subject.</p>
   <div style="grid-column:4/12;margin-top:34px"><a class="link" href="index.html">Return home <span class="ar"></span></a></div>
 </div></div>""").replace('<meta name="theme-color"', '<meta name="robots" content="noindex"><meta name="theme-color"')
 
@@ -766,7 +764,7 @@ def build():
         ("Our commitment", "<p>Projexian wants this site to be usable by everyone. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA.</p>"),
         ("What we have done", "<p>Pages use a logical heading structure, descriptive text for images, visible keyboard focus, a skip-to-content link, form labels, and sufficient color contrast. Animations are minimal and are turned off when your device requests reduced motion. The opportunity map can be operated by keyboard, and every map result is also available as a text list with filters.</p>"),
         ("Known limitations", "<p>Some content comes from third-party government data and may contain abbreviations or formatting we do not control. Downloadable PDFs may not be fully accessible; contact us for an alternative format.</p>"),
-        ("Feedback", f"<p>If you have trouble using any part of this site, email {C} or call 630-888-8182. We will work with you to provide the information in a format that works for you.</p>"),
+        ("Feedback", f"<p>If you have trouble using any part of this site, email {C}. We will work with you to provide the information in a format that works for you.</p>"),
     ], "We want everyone to be able to use this site.")
 
     for fn, h in pages.items():
