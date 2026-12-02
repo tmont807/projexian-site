@@ -11,8 +11,8 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
 EMAIL = "tyler@projexian.com"
 FORM_ACTION = "https://formsubmit.co/e5dd4572fbddccd0c37788c16b9b27ad"  # FormSubmit alias for tyler@projexian.com
 
-NAV = [("index.html", "Home"), ("about.html", "About Us"), ("services.html", "Services"),
-       ("industries.html", "Industries"), ("opportunities.html", "Opportunities"), ("lead-generation.html", "Lead Generation"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("websites.html", "Websites"), ("lead-generation.html", "Data &amp; Leads"),
+       ("services.html", "Services"), ("opportunities.html", "Opportunities"), ("about.html", "About Us"), ("contact.html", "Contact")]
 
 LOGO = ('<span class="sr-only">Projexian home</span><span class="wm" aria-hidden="true">Projex<span class="i">ı<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 15 22l-4-9-9-4 20-7Z" fill="#A58A5B"/></svg></span>an</span>')
 
@@ -68,8 +68,8 @@ def page(fn, title, desc, body, extra_head="", extra_js="", sub=False, noindex=F
 </main>
 <footer class="ftr"><div class="wrap">
   <div class="top">
-    <div><a class="logo" href="index.html">{LOGO}</a><p class="tag">Government contracting, business development and opportunity intelligence.</p></div>
-    <div><h2 class="fh">Firm</h2><ul><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="industries.html">Industries</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="lead-generation.html">Lead Generation</a></li><li><a href="partners.html">Partner Network</a></li></ul></div>
+    <div><a class="logo" href="index.html">{LOGO}</a><p class="tag">Websites, data and lead lists for small businesses, plus government contracting support.</p></div>
+    <div><h2 class="fh">Firm</h2><ul><li><a href="websites.html">Websites</a></li><li><a href="lead-generation.html">Data &amp; Lead Lists</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="industries.html">Industries</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="partners.html">Partner Network</a></li></ul></div>
     <div><h2 class="fh">Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
     <div><h2 class="fh">Registration</h2><ul><li>SAM.gov · Active</li><li>UEI MAVQJ6NPEL59</li><li>CAGE 25TN9</li><li><a href="assets/projexian-capabilities-statement.pdf">Capabilities statement</a></li></ul></div>
   </div>
@@ -124,6 +124,14 @@ INDUSTRIES = [
 
 
 D3 = '<script src="assets/vendor/d3.min.js" defer></script><script src="assets/vendor/topojson-client.min.js" defer></script><script src="assets/live.js" defer></script>'
+
+MOCK = ('<div class="mock" role="img" aria-label="Example of a funeral home website we build, with an English and Spanish language toggle, obituaries and a pre-planning button">'
+  '<div class="mbar"><i></i><i></i><i></i><span>yourfuneralhome.com</span></div>'
+  '<div class="mhead"><b>Hartwell &amp; Sons</b><span class="mlinks"><em>Obituaries</em><em>Services</em><em>Plan Ahead</em></span><span class="lang"><u>EN</u><u class="on">ES</u></span></div>'
+  '<div class="mhero"><small>Desde 1952</small><strong>Honrando cada vida <br>con cuidado.</strong><span class="mbtn">Planifique con anticipación</span></div>'
+  '<div class="mobits"><div class="ob"><i></i><p><b>Eleanor M. Ruiz</b>1938 · 2026</p></div><div class="ob"><i></i><p><b>James A. Porter</b>1951 · 2026</p></div><div class="ob"><i></i><p><b>Rosa L. Méndez</b>1944 · 2026</p></div></div>'
+  '<div class="mtext"><span>Text alert</span>Service for Eleanor Ruiz moved to 11:00 AM. Livestream link sent to family.</div>'
+  '<span class="ex">Illustrative example · fictional business</span></div>')
 LIVE = '<script src="assets/live.js" defer></script>'
 
 OPP_BODY = '\n<div class="wrap"><div class="phead">\n  <div class="label rv">Opportunities</div>\n  <h1 class="display rv">Government Contracting <em>Opportunities.</em></h1>\n  <p class="body rv">Public agencies publish their requirements openly. The challenge is finding the right ones in time. Below are the federal opportunities open today in the categories we track, across all 50 states and U.S. territories, refreshed every morning.</p>\n</div></div>\n<section id="opp" style="padding-bottom:clamp(80px,9vw,130px)"><div class="wrap">\n  <div class="ofilters rv" role="search">\n    <div class="fld q"><label for="fQ">Search</label><input id="fQ" type="search" placeholder="Keyword, agency or city"></div>\n    <div class="fld"><label for="fInd">Industry</label><select id="fInd"></select></div>\n    <div class="fld"><label for="fSt">Location</label><select id="fSt"></select></div>\n    <div class="fld"><label for="fAg">Agency</label><select id="fAg"></select></div>\n    <div class="fld"><label for="fCat">Contract category</label><select id="fCat"></select></div>\n    <div class="fld"><label for="fType">Opportunity type</label><select id="fType"></select></div>\n    <button type="button" id="fReset">Reset</button>\n  </div>\n  <div class="oshell">\n    <div class="omap rv"><svg id="oppmap" role="group" aria-label="Map of open opportunities by state. Select a state to filter."></svg><div class="terr" id="terrRow"></div><div class="otip" id="otip"></div></div>\n    <aside class="oside rv">\n      <div class="lens" role="tablist" aria-label="Map view"><button role="tab" data-lens="contracts" aria-selected="true">Contracts</button><button role="tab" data-lens="partners" aria-selected="false">Partner needs</button><button role="tab" data-lens="leads" aria-selected="false">Lead generation</button></div>\n      <p class="note" id="lensNote"></p>\n      <div class="tot" id="oTotal">—</div><div class="label" style="margin-top:8px">Open opportunities tracked today</div>\n      <p class="src" id="oUpd"></p>\n      <div class="pairing" id="pairing" hidden></div>\n    </aside>\n  </div>\n  <div class="ohead"><div id="oCount"></div><button type="button" id="oClear" hidden>Clear filters</button></div>\n  <h2 class="sr-only">Open opportunities</h2><div class="olist" id="oList" aria-live="polite"></div>\n  <div class="offmsg"><p class="lead" style="margin-top:20px">Live opportunity data is temporarily unavailable.</p><p class="body" style="margin-top:12px">Please check back shortly, or <a class="link" href="contact.html?topic=research">ask us about a specific market <span class="ar"></span></a></p></div>\n</div></section>\n\n<section class="sec white"><div class="wrap">\n  <div class="head-row"><div class="label rv"><span class="n">02</span>The Marketplace</div><h2 class="h2 rv">How the government <em>buys.</em></h2></div>\n  <div class="mkt rv">\n    <div><span class="n">i.</span><h3>Federal contracting</h3><p>Federal agencies publish solicitations, sources sought notices and awards on SAM.gov. Many service contracts are set aside for small businesses and run for a base year plus options.</p></div>\n    <div><span class="n">ii.</span><h3>State government procurement</h3><p>Each state runs its own purchasing system, vendor registration and bid portal, with rules and preferences that differ from the federal process.</p></div>\n    <div><span class="n">iii.</span><h3>Local government contracts</h3><p>Cities, counties, school districts and transit agencies post work on their own sites and regional portals, often with shorter timelines.</p></div>\n    <div><span class="n">iv.</span><h3>Subcontracting opportunities</h3><p>Large primes need capable small businesses to perform portions of their contracts and meet subcontracting goals.</p></div>\n    <div><span class="n">v.</span><h3>Prime contractor relationships</h3><p>Long-term relationships with primes create access to work that is never openly advertised to small firms.</p></div>\n    <div><span class="n">vi.</span><h3>Procurement research &amp; discovery</h3><p>Spending history, agency forecasts and recompete timing show where opportunities will appear before they post.</p></div>\n  </div>\n  <div style="margin-top:44px;display:flex;gap:24px;flex-wrap:wrap;align-items:center" class="rv"><a class="btn" href="contact.html?topic=research">Identify Your Next Opportunity</a><a class="link" href="services.html#opportunity-intelligence">Opportunity intelligence services <span class="ar"></span></a></div>\n</div></section>\n'
@@ -265,52 +273,60 @@ def build():
     pages = {}
 
     # ---------------- HOME ----------------
-    pages["index.html"] = page("index.html", "Projexian | Government Contracting, Business Development & Opportunity Intelligence",
-        "Projexian LLC helps businesses identify government opportunities, strengthen their market position and pursue growth through contracting support, business development and lead generation.",
+    pages["index.html"] = page("index.html", "Projexian | Websites, Data & Lead Lists for Small Businesses",
+        "Projexian builds and runs websites for small businesses, including funeral homes, and supplies business data and lead lists so you can find new customers.",
         f"""
 <section class="hero">
   <div class="txt">
     <div>
-      <div class="label rv">Government Contracting · Business Development · Opportunity Intelligence</div>
-      <h1 class="display rv">Creating Opportunity. <em>Building Lasting Business.</em></h1>
-      <p class="sub rv">Strategic government contracting, business development, and opportunity intelligence designed to help businesses navigate and grow within the government marketplace.</p>
-      <div class="ctas rv"><a class="btn" href="services.html">Explore Our Services <span aria-hidden="true">→</span></a><a class="link" href="contact.html">Start a Conversation <span class="ar" aria-hidden="true"></span></a></div>
+      <div class="label rv">Websites · Data &amp; Lead Lists · Government Contracting</div>
+      <h1 class="display rv">Get Found. <em>Get Customers.</em></h1>
+      <p class="sub rv">We build and run websites for small businesses, and we supply the business data and lead lists that bring in new customers. One monthly fee, no tech headaches.</p>
+      <div class="ctas rv"><a class="btn" href="websites.html">See Website Services <span aria-hidden="true">→</span></a><a class="link" href="lead-generation.html">Get Data &amp; Lead Lists <span class="ar" aria-hidden="true"></span></a></div>
     </div>
     <div class="meta rv"><span><b>SAM.gov</b> Active</span><span><b>UEI</b> MAVQJ6NPEL59</span><span><b>CAGE</b> 25TN9</span></div>
   </div>
-  {img("hero", "Worker in a hard hat and safety vest pressure-washing the stone wall of a large public building", eager=True, cap="Illustrative · Building renewal, Washington, D.C.", sizes="(max-width: 1080px) 100vw, 58vw")}
+  <div class="hero-mock">{MOCK}</div>
 </section>
 <div class="ticker" hidden data-live><div class="wrap"><span class="lbl">Open now · SAM.gov</span><div class="tk-view"><div class="tk-track" id="tickerTrack"></div></div><a class="link" href="opportunities.html" style="color:var(--ivory);flex:none">All opportunities <span class="ar"></span></a></div></div>
 
 <section class="sec"><div class="wrap grid12 intro">
   <div class="label rv"><span class="n">01</span>The Firm</div>
-  <p class="lead rv">Navigating the government marketplace requires strategy, research, and the right business relationships. We help businesses identify opportunities, strengthen their market position, and pursue meaningful growth.</p>
+  <p class="lead rv">Most small businesses lose customers before the phone ever rings, to an old website or to not knowing who to call. We fix both: a modern site that we build and look after, and the data that tells you exactly who to reach next.</p>
   <div class="facts rv">
     <div class="fact"><div class="k">Coverage</div><div class="v">Nationwide</div><div class="d">All 50 states and U.S. territories</div></div>
-    <div class="fact"><div class="k">Services</div><div class="v">Facility &amp; site support</div><div class="d">Janitorial, grounds, snow, pest, waste and rentals</div></div>
+    <div class="fact"><div class="k">Focus</div><div class="v">Websites &amp; data</div><div class="d">Built, hosted and kept current for one monthly fee</div></div>
     <div class="fact"><div class="k">Structure</div><div class="v">Small business</div><div class="d">Active SAM.gov entity registration</div></div>
   </div>
 </div></section>
 
 <section class="sec dark"><div class="wrap">
-  <div class="head-row"><div class="label rv"><span class="n">02</span>Services</div><h2 class="h2 rv">Five disciplines, <em>one standard of work.</em></h2></div>
+  <div class="head-row"><div class="label rv"><span class="n">02</span>Services</div><h2 class="h2 rv">What we do, <em>starting with what matters most.</em></h2></div>
   <div class="svc-list">
-    <a class="svc-row rv" href="services.html#government-contracting"><span class="num">01</span><h3>Government Contracting</h3><p>Procurement support, opportunity research, bids, proposals and contract administration.</p><span class="peek">{img("courthouse", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
-    <a class="svc-row rv" href="services.html#business-development"><span class="num">02</span><h3>Business Development</h3><p>Partnerships, prime and subcontractor relationships, market and industry research.</p><span class="peek">{img("boardroom", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
-    <a class="svc-row rv" href="services.html#lead-generation"><span class="num">03</span><h3>Lead Generation</h3><p>Targeted B2B prospecting, contact research and qualified business leads.</p><span class="peek">{img("binders", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
-    <a class="svc-row rv" href="services.html#opportunity-intelligence"><span class="num">04</span><h3>Opportunity Intelligence</h3><p>Contract research, procurement discovery, market and competitor analysis.</p><span class="peek">{img("archive", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
-    <a class="svc-row rv" href="services.html#it-procurement"><span class="num">05</span><h3>IT Procurement &amp; Renewals</h3><p>Hardware and software support renewals, network equipment and licensing for government buyers.</p><span class="peek">{img("servers", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
+    <a class="svc-row rv" href="websites.html"><span class="num">01</span><h3>Website Design &amp; Care</h3><p>New sites for businesses with an outdated site or none. Built, hosted, updated and supported for one monthly fee.</p><span class="peek">{img("modern", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
+    <a class="svc-row rv" href="lead-generation.html"><span class="num">02</span><h3>Data &amp; Lead Lists</h3><p>Business, permit, bid and contract data turned into ready-to-call lists, one time or on a schedule.</p><span class="peek">{img("archive", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
+    <a class="svc-row rv" href="services.html#government-contracting"><span class="num">03</span><h3>Government Contracting</h3><p>Procurement support, opportunity research, bids, proposals and contract administration.</p><span class="peek">{img("courthouse", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
+    <a class="svc-row rv" href="services.html#business-development"><span class="num">04</span><h3>Business Development</h3><p>Partnerships, prime and subcontractor relationships, market and industry research.</p><span class="peek">{img("boardroom", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
+    <a class="svc-row rv" href="services.html#opportunity-intelligence"><span class="num">05</span><h3>Opportunity Intelligence</h3><p>Contract research, procurement discovery, market and competitor analysis.</p><span class="peek">{img("eeob", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
+    <a class="svc-row rv" href="services.html#it-procurement"><span class="num">06</span><h3>IT Procurement &amp; Renewals</h3><p>Hardware and software support renewals, network equipment and licensing for government buyers.</p><span class="peek">{img("servers", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
   </div>
+</div></section>
+
+<section class="sec white" id="featured"><div class="wrap split">
+  <div style="grid-column:1/6" class="rv"><div class="label"><span class="n">03</span>Featured</div><h2 class="h2" style="margin-top:18px">Websites built for <em>funeral homes.</em></h2>
+    <p class="body" style="margin-top:18px">Families look up service times, directions and obituaries on their phones, often late at night. Many funeral home sites were built years ago and are hard to use. We build sites that make the hardest week easier for families and bring in pre-planning business for you.</p>
+    <a class="btn" style="margin-top:30px" href="websites.html#funeral-homes">See What We Build</a></div>
+  <div style="grid-column:7/13" class="rv"><ul class="items" style="grid-template-columns:1fr;margin-top:0"><li>English and Spanish with one tap</li><li>Online pre-planning so families can save their wishes, with each saved plan sent to you</li><li>Text alerts with service times and changes, sent to family and guests</li><li>Anniversary reminders that keep you in touch with families</li><li>Obituaries that are easy to find and share</li></ul></div>
 </div></section>
 
 <section class="band">
   <img src="img/hall-1600.jpg" srcset="img/hall-900.jpg 900w, img/hall-1600.jpg 1600w" sizes="100vw" alt="Marble interior hall of a federal building" loading="lazy">
   <span class="cap">Illustrative · Federal building interior</span>
-  <div class="over"><div class="wrap"><div class="box rv"><div class="label"><span class="n">03</span>The Market</div><p class="lead" style="font-size:clamp(24px,2.3vw,32px);margin-top:14px">Federal, state and local governments buy nearly everything a business sells, from janitorial services to engineering studies.</p></div></div></div>
+  <div class="over"><div class="wrap"><div class="box rv"><div class="label"><span class="n">04</span>The Market</div><p class="lead" style="font-size:clamp(24px,2.3vw,32px);margin-top:14px">Federal, state and local governments buy nearly everything a business sells, from janitorial services to engineering studies.</p></div></div></div>
 </section>
 
 <section class="sec white" id="intel"><div class="wrap">
-  <div class="head-row"><div class="label rv"><span class="n">04</span>Opportunity Intelligence</div><h2 class="h2 rv">What the market looks like <em>this morning.</em></h2></div>
+  <div class="head-row"><div class="label rv"><span class="n">05</span>Opportunity Intelligence</div><h2 class="h2 rv">What the market looks like <em>this morning.</em></h2></div>
   <div class="grid12"><div class="intel">
     <div class="rv"><div class="bignum" id="iOpen">—</div><p class="body" style="margin-top:14px">open federal opportunities in the service categories Projexian tracks, refreshed every morning from SAM.gov.</p><p class="src iUpd"></p><a class="link" style="margin-top:22px" href="opportunities.html">Explore the opportunity map <span class="ar"></span></a></div>
     <div class="rv"><div class="label" style="margin-bottom:14px">Where they are · top states</div><div class="bars" id="iBars"></div></div>
@@ -322,7 +338,7 @@ def build():
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="head-row"><div class="label rv"><span class="n">05</span>Industries</div><h2 class="h2 rv">Industries we <em>support.</em></h2></div>
+  <div class="head-row"><div class="label rv"><span class="n">06</span>Industries</div><h2 class="h2 rv">Government industries we <em>support.</em></h2></div>
   <div class="mosaic">
     {img("vamc", "Veterans Affairs medical center building on a city street", "a rv")}
     {img("warehouse", "Warehouse aisle with stacked pallets on tall racks", "b rv")}
@@ -331,7 +347,7 @@ def build():
 </div></section>
 
 <section class="sec dark"><div class="wrap">
-  <div class="head-row"><div class="label rv"><span class="n">06</span>Credentials</div><h2 class="h2 rv">Registered and <em>ready to perform.</em></h2></div>
+  <div class="head-row"><div class="label rv"><span class="n">07</span>Credentials</div><h2 class="h2 rv">Registered and <em>ready to perform.</em></h2></div>
   <div class="creds rv">
     <div class="cred"><div class="k">SAM.gov</div><div class="v">Active</div></div>
     <div class="cred"><div class="k">UEI</div><div class="v">MAVQJ6NPEL59</div></div>
@@ -343,19 +359,19 @@ def build():
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="head-row"><div class="label rv"><span class="n">07</span>Start Here</div><h2 class="h2 rv">Identify your <em>next opportunity.</em></h2></div>
+  <div class="head-row"><div class="label rv"><span class="n">08</span>Start Here</div><h2 class="h2 rv">Where do you want <em>to start?</em></h2></div>
   <div class="paths rv">
-    <a class="path" href="contact.html?topic=contracting"><span class="n">A</span><div><h3>Government contracting support</h3><p>Discuss your contracting needs, from registration to a submitted bid.</p></div><span class="go" aria-hidden="true">→</span></a>
-    <a class="path" href="lead-generation.html#inquiry"><span class="n">B</span><div><h3>Lead generation</h3><p>Request lead generation information for your market.</p></div><span class="go" aria-hidden="true">→</span></a>
-    <a class="path" href="partners.html"><span class="n">C</span><div><h3>Subcontracting and partnerships</h3><p>Join our partner network, or explore teaming and prime relationships.</p></div><span class="go" aria-hidden="true">→</span></a>
-    <a class="path" href="contact.html?topic=research"><span class="n">D</span><div><h3>Procurement research</h3><p>Commission research on an agency, market or competitor set.</p></div><span class="go" aria-hidden="true">→</span></a>
+    <a class="path" href="websites.html#inquiry"><span class="n">A</span><div><h3>A new website</h3><p>Ask for a free homepage preview built around your business.</p></div><span class="go" aria-hidden="true">→</span></a>
+    <a class="path" href="lead-generation.html#inquiry"><span class="n">B</span><div><h3>Data and lead lists</h3><p>Tell us who you want to reach and we will build the list.</p></div><span class="go" aria-hidden="true">→</span></a>
+    <a class="path" href="contact.html?topic=contracting"><span class="n">C</span><div><h3>Government contracting support</h3><p>From registration to a submitted bid.</p></div><span class="go" aria-hidden="true">→</span></a>
+    <a class="path" href="partners.html"><span class="n">D</span><div><h3>Subcontracting and partnerships</h3><p>Join our partner network, or explore teaming and prime relationships.</p></div><span class="go" aria-hidden="true">→</span></a>
   </div>
 </div></section>
 """, extra_js=D3)
 
     # ---------------- SERVICES ----------------
     def svc(id_, n, title, em, body, items, photo, alt, flip, extra=""):
-        p = img(photo, alt, "rv")
+        p = photo if photo.startswith("<") else img(photo, alt, "rv")
         txt = f'''<div class="rv"><div class="num">{n}</div><h2 class="h2">{title} <em>{em}</em></h2><p class="body">{body}</p>
 <ul class="items">{"".join(f"<li>{i}</li>" for i in items)}</ul>{extra}</div>'''
         a, b = (f'<div style="grid-column:1/6">{p}</div>', f'<div style="grid-column:7/13">{txt}</div>') if not flip else \
@@ -363,20 +379,33 @@ def build():
         return f'<section class="svc-block" id="{id_}"><div class="wrap split">{a}{b}</div></section>'
 
     pages["services.html"] = page("services.html", "Services | Projexian",
-        "Government contracting support, business development, lead generation, opportunity intelligence and IT procurement and renewals for public-sector work.",
+        "Website design and care, business data and lead lists, government contracting support, business development, opportunity intelligence and IT procurement.",
         f"""
 <div class="wrap"><div class="phead">
   <div class="label rv">Services</div>
-  <h1 class="display rv">Strategy for the <em>government marketplace.</em></h1>
-  <p class="body rv">Each engagement starts with the same question: where can this business realistically win, and what will it take? Our services are built to answer that question and act on it.</p>
+  <h1 class="display rv">Get found, get customers, <em>win more work.</em></h1>
+  <p class="body rv">Our two main services are websites and data. We build and run the site that makes your business look as good as it is, and we supply the lists that tell you who to call next. For businesses that sell to government, we also help find and win contracts.</p>
 </div></div>
-{svc("government-contracting", "01", "Government", "Contracting.",
+{svc("websites", "01", "Website Design", "&amp; Care.",
+     "A website is often the first impression a customer gets, and many small businesses are stuck with one that is slow, dated or hard to use on a phone. We build a new site, host it, keep it updated and fix anything that breaks, all for one monthly fee.",
+     ["Custom design, mobile first", "Hosting, security and backups included", "Content updates when you need them", "English and Spanish versions", "Online forms, booking and pre-planning", "Text alerts and email reminders", "Local search setup so customers find you", "A free homepage preview before you commit"],
+     MOCK, "", False,
+     '<div style="margin-top:30px;display:flex;gap:18px;flex-wrap:wrap;align-items:center"><a class="btn" href="websites.html">See Website Services</a><a class="link" href="websites.html#funeral-homes">Websites for funeral homes <span class="ar"></span></a></div>')}
+<section class="svc-block dark" id="data"><div class="wrap split">
+  <div style="grid-column:1/6">{img("archive", "Rows of document boxes in an archive", "rv")}</div>
+  <div style="grid-column:7/13" class="rv"><div class="num">02</div><h2 class="h2">Data &amp; <em>Lead Lists.</em></h2>
+    <p class="body">We collect and clean business data from public records, permits, bids and contract awards, then hand it over as lists your team can use right away. Buy a single list or get fresh data every week or month.</p>
+    <ul class="items"><li>Building permit and new construction data</li><li>New business filings</li><li>Public bids and contract awards</li><li>Industry and regional business lists</li><li>Decision-maker contact research</li><li>Custom lists built to your criteria</li><li>Excel, CSV or loaded into your CRM</li><li>One-time lists or ongoing feeds</li></ul>
+    <div style="margin-top:34px;display:flex;gap:18px;flex-wrap:wrap;align-items:center"><a class="btn brass" href="lead-generation.html#inquiry">Request a Sample List</a><a class="link" href="lead-generation.html">How it works <span class="ar"></span></a></div>
+  </div>
+</div></section>
+{svc("government-contracting", "03", "Government", "Contracting.",
      "Federal, state and local procurement follows rules that reward preparation. We help businesses find the right solicitations, understand what is being asked, and respond with complete, compliant submissions.",
      ["Government procurement support", "Contract opportunity research", "Bid and proposal support", "Contract administration", "Federal procurement navigation", "State and local procurement", "Contract strategy"],
      "courthouse", "Columned facade of a federal building and U.S. courthouse", False,
      '<a class="link" style="margin-top:30px" href="contact.html?topic=contracting">Discuss Your Contracting Needs <span class="ar"></span></a>')}
 <section class="svc-block" id="solicitation-to-bid" style="padding-top:clamp(50px,6vw,90px)"><div class="wrap split">
-  <div style="grid-column:1/5" class="rv"><div class="label"><span class="n">01·b</span>From solicitation to submission</div><h2 class="h3" style="margin-top:18px">Eighty pages in. <em>One clean bid out.</em></h2><p class="body" style="margin-top:16px">Every solicitation is read in full. The items that decide a bid are pulled out first: scope, deadlines, wage determinations, insurance and site requirements. Then the response is built around them.</p></div>
+  <div style="grid-column:1/5" class="rv"><div class="label"><span class="n">03·b</span>From solicitation to submission</div><h2 class="h3" style="margin-top:18px">Eighty pages in. <em>One clean bid out.</em></h2><p class="body" style="margin-top:16px">Every solicitation is read in full. The items that decide a bid are pulled out first: scope, deadlines, wage determinations, insurance and site requirements. Then the response is built around them.</p></div>
   <div style="grid-column:6/13" class="rv"><div class="docanim" id="docanim" role="img" aria-label="Animation: solicitation pages are reviewed, key requirements highlighted, and condensed into a bid package">
     <div class="dpage" style="--i:0;--x:calc(-2.5 * min(96px,12vw));--y:20px;--r:-12.5deg"><i class="hd"></i><i style="width:67%"></i><i style="width:71%"></i><i style="width:58%"></i><i style="width:98%"></i><i style="width:77%"></i><i style="width:82%"></i><i style="width:61%"></i><i style="width:57%"></i><i style="width:56%"></i><i style="width:53%"></i><i style="width:77%"></i><i style="width:87%"></i><i style="width:70%"></i><i style="width:100%"></i><span class="pn">p. 1</span></div><div class="dpage" style="--i:1;--x:calc(-1.5 * min(96px,12vw));--y:12px;--r:-7.5deg"><i class="hd"></i><i style="width:55%"></i><i style="width:66%"></i><i style="width:85%"></i><i class="hl" style="--d:1.3s;width:94%"></i><i style="width:86%"></i><i style="width:75%"></i><i style="width:69%"></i><i style="width:63%"></i><i style="width:58%"></i><i style="width:68%"></i><i style="width:65%"></i><i style="width:53%"></i><i style="width:93%"></i><i style="width:68%"></i><span class="pn">p. 9</span></div><div class="dpage" style="--i:2;--x:calc(-0.5 * min(96px,12vw));--y:4px;--r:-2.5deg"><i class="hd"></i><i style="width:69%"></i><i style="width:64%"></i><i style="width:62%"></i><i style="width:71%"></i><i style="width:70%"></i><i style="width:92%"></i><i class="hl" style="--d:1.8s;width:94%"></i><i style="width:98%"></i><i style="width:75%"></i><i style="width:57%"></i><i style="width:90%"></i><i style="width:73%"></i><i style="width:94%"></i><i style="width:76%"></i><span class="pn">p. 17</span></div><div class="dpage" style="--i:3;--x:calc(0.5 * min(96px,12vw));--y:4px;--r:2.5deg"><i class="hd"></i><i style="width:84%"></i><i style="width:67%"></i><i style="width:63%"></i><i style="width:67%"></i><i class="hl" style="--d:2.3s;width:94%"></i><i style="width:82%"></i><i style="width:69%"></i><i style="width:57%"></i><i style="width:87%"></i><i style="width:71%"></i><i style="width:52%"></i><i style="width:70%"></i><i style="width:88%"></i><i style="width:97%"></i><span class="pn">p. 34</span></div><div class="dpage" style="--i:4;--x:calc(1.5 * min(96px,12vw));--y:12px;--r:7.5deg"><i class="hd"></i><i style="width:71%"></i><i style="width:100%"></i><i style="width:84%"></i><i style="width:64%"></i><i style="width:78%"></i><i style="width:79%"></i><i style="width:90%"></i><i style="width:70%"></i><i class="hl" style="--d:2.8s;width:94%"></i><i style="width:79%"></i><i style="width:80%"></i><i style="width:62%"></i><i style="width:66%"></i><i style="width:71%"></i><span class="pn">p. 52</span></div><div class="dpage" style="--i:5;--x:calc(2.5 * min(96px,12vw));--y:20px;--r:12.5deg"><i class="hd"></i><i style="width:68%"></i><i style="width:54%"></i><i style="width:57%"></i><i style="width:54%"></i><i style="width:81%"></i><i class="hl" style="--d:3.3s;width:94%"></i><i style="width:92%"></i><i style="width:69%"></i><i style="width:85%"></i><i style="width:86%"></i><i style="width:93%"></i><i style="width:82%"></i><i style="width:96%"></i><i style="width:73%"></i><span class="pn">p. 80</span></div>
     <div class="co" style="--d:1.3s;left:4%;top:9%"><small>Scope</small>Custodial services, 3 buildings</div>
@@ -389,13 +418,13 @@ def build():
     <span class="ex">Illustrative example</span>
   </div></div>
 </div></section>
-{svc("business-development", "02", "Business", "Development.",
+{svc("business-development", "04", "Business", "Development.",
      "Most government work is won through relationships formed long before a solicitation is released. We help businesses build the partnerships and market position that lead to sustained growth.",
      ["Strategic partnerships", "Prime contractor relationships", "Subcontracting opportunities", "Business growth strategies", "Market research", "Industry research", "Business opportunity identification"],
      "boardroom", "Meeting room with a long wooden table and chairs", True,
      '<a class="link" style="margin-top:30px" href="contact.html?topic=partnerships">Explore Business Development Services <span class="ar"></span></a>')}
 <section class="svc-block white" id="teaming"><div class="wrap split">
-  <div style="grid-column:1/6" class="rv"><div class="label"><span class="n">02·b</span>For prime contractors</div><h2 class="h2" style="margin-top:18px">Teaming with <em>prime contractors.</em></h2>
+  <div style="grid-column:1/6" class="rv"><div class="label"><span class="n">04·b</span>For prime contractors</div><h2 class="h2" style="margin-top:18px">Teaming with <em>prime contractors.</em></h2>
     <p class="body">Large primes need dependable small businesses to perform parts of their contracts and meet their small business subcontracting goals. Projexian can join your team as a registered small business subcontractor.</p>
     <p class="src" style="margin-top:22px">UEI MAVQJ6NPEL59 · CAGE 25TN9</p>
     <a class="btn" style="margin-top:28px" href="contact.html?topic=teaming">Discuss teaming</a></div>
@@ -406,16 +435,8 @@ def build():
     <ul class="items" style="grid-template-columns:1fr;margin-top:14px"><li>Teaming agreements before you bid, or subcontracts after you win</li><li>We price our scope, provide our registration and capability details, and support your proposal</li><li>One accountable contact for your program manager</li></ul>
   </div>
 </div></section>
-<section class="svc-block dark" id="lead-generation"><div class="wrap split">
-  <div style="grid-column:1/6">{img("binders", "Row of colored binders on an office shelf", "rv")}</div>
-  <div style="grid-column:7/13" class="rv"><div class="num">03</div><h2 class="h2">Lead <em>Generation.</em></h2>
-    <p class="body">We research and qualify the businesses and decision-makers most likely to buy what you sell, then deliver them in a form your team can act on.</p>
-    <ul class="items"><li>Targeted B2B lead generation</li><li>Business prospect research</li><li>Industry-specific prospecting</li><li>Government contractor prospect identification</li><li>Qualified business leads</li><li>Contact research</li><li>Business development campaigns</li></ul>
-    <div style="margin-top:34px;display:flex;gap:18px;flex-wrap:wrap;align-items:center"><a class="btn brass" href="lead-generation.html#inquiry">Request Lead Generation Information</a><a class="link" href="lead-generation.html">How it works <span class="ar"></span></a></div>
-  </div>
-</div></section>
 <section class="svc-block" id="opportunity-intelligence"><div class="wrap split">
-  <div style="grid-column:1/7" class="rv"><div class="num">04</div><h2 class="h2">Opportunity <em>Intelligence.</em></h2>
+  <div style="grid-column:1/7" class="rv"><div class="num">05</div><h2 class="h2">Opportunity <em>Intelligence.</em></h2>
     <p class="body">Good decisions start with good information. We track the public procurement market every day and turn it into research a business can use: what is being bought, by whom, and how often.</p>
     <ul class="items"><li>Government contract research</li><li>Procurement opportunity discovery</li><li>Market analysis</li><li>Competitor research</li><li>Industry tracking</li><li>Subcontracting opportunity research</li><li>Business intelligence</li></ul>
     <a class="link" style="margin-top:30px" href="contact.html?topic=research">Identify Your Next Opportunity <span class="ar"></span></a>
@@ -430,7 +451,7 @@ def build():
 </div></section>
 <section class="svc-block white" id="it-procurement"><div class="wrap split">
   <div style="grid-column:1/6">{img("servers", "Network cabling inside a server rack", "rv")}</div>
-  <div style="grid-column:7/13" class="rv"><div class="num">05</div><h2 class="h2">IT Procurement <em>&amp; Renewals.</em></h2>
+  <div style="grid-column:7/13" class="rv"><div class="num">06</div><h2 class="h2">IT Procurement <em>&amp; Renewals.</em></h2>
     <p class="body">Agencies renew support on their network equipment, servers and software every year, and buy new hardware and licenses on tight timelines. We find these requirements, price them through our partners and deliver complete, compliant quotes.</p>
     <ul class="items"><li>Hardware support renewals</li><li>Software support and subscription renewals</li><li>Network equipment and wireless</li><li>Servers and storage</li><li>Software licensing</li><li>Line-by-line pricing against serial-numbered equipment lists</li></ul>
     <p class="body" style="margin-top:26px">We supply through authorized manufacturer partners.</p>
@@ -438,7 +459,7 @@ def build():
   </div>
 </div></section>
 <section class="sec" id="capabilities"><div class="wrap">
-  <div class="head-row"><div class="label rv"><span class="n">06</span>Capabilities</div><h2 class="h2 rv">What we can <em>deliver.</em></h2></div>
+  <div class="head-row"><div class="label rv"><span class="n">07</span>Capabilities</div><h2 class="h2 rv">Government work we can <em>deliver.</em></h2></div>
   <p class="body rv" style="margin:-30px 0 40px;max-width:640px">Through Projexian and our network of local partners, we support government buyers and prime contractors across these categories.</p>
   <div class="capgrid rv"><div class="capg"><h3>Facility services</h3><ul><li>Janitorial and custodial</li><li>Carpet and upholstery cleaning</li><li>Landscaping and grounds</li><li>Snow and ice removal</li><li>Pest control</li><li>Facilities support and operations</li><li>Building services</li><li>Industrial laundry</li><li>Food service and dining facilities</li></ul></div><div class="capg"><h3>Construction and trades</h3><ul><li>Commercial and institutional building</li><li>Residential remodeling</li><li>Highway, street and bridge</li><li>Heavy and civil construction</li><li>Water and sewer lines</li><li>Masonry</li><li>Roofing</li><li>Electrical</li><li>Plumbing, heating and air conditioning</li><li>Painting and wall covering</li><li>Windows, glass and glazing</li><li>Flooring</li><li>Site preparation</li><li>Specialty trades</li></ul></div><div class="capg"><h3>Environmental and waste</h3><ul><li>Solid waste collection</li><li>Recycling and scrap</li><li>Hazardous waste collection</li><li>Remediation</li><li>Waste management</li><li>Portable restrooms and septic services</li><li>Tree clearing and vegetation management</li></ul></div><div class="capg"><h3>Transportation and logistics</h3><ul><li>Local and long-distance freight</li><li>Specialized freight</li><li>Moving services</li><li>Courier and express delivery</li><li>Freight arrangement</li><li>Warehousing and storage</li></ul></div><div class="capg"><h3>Equipment rental and repair</h3><ul><li>Truck and trailer rental</li><li>Construction equipment rental</li><li>Commercial and industrial equipment rental</li><li>Medical equipment rental</li><li>Vehicle washing</li><li>Commercial machinery repair</li><li>Electronic and precision equipment repair</li></ul></div><div class="capg"><h3>Security and site services</h3><ul><li>Security guards and patrol</li><li>Security systems and access control</li><li>Parking management</li></ul></div><div class="capg"><h3>Products and supply</h3><ul><li>Office equipment and supplies</li><li>Furniture</li><li>Computers and peripherals</li><li>Medical and hospital supplies</li><li>Electrical equipment and wiring supplies</li><li>Industrial and manufactured goods</li></ul></div><div class="capg"><h3>IT infrastructure and renewals</h3><ul><li>Hardware support renewals</li><li>Software support and subscriptions</li><li>Network equipment and wireless</li><li>Servers and storage</li><li>Software licensing</li></ul></div><div class="capg"><h3>Professional and technical</h3><ul><li>Engineering services</li><li>Building inspection</li><li>Environmental consulting</li><li>Management and logistics consulting</li><li>Office administration</li><li>Document preparation</li><li>Events and trade shows</li><li>Market research</li><li>Temporary staffing</li><li>Professional training</li><li>IT systems design and support</li></ul></div></div>
 </div></section>
@@ -546,44 +567,56 @@ def build():
 """)
 
     # ---------------- LEAD GENERATION ----------------
-    pages["lead-generation.html"] = page("lead-generation.html", "Lead Generation | Projexian",
-        "Targeted B2B lead generation, prospect research and government contractor prospecting from Projexian.",
+    pages["lead-generation.html"] = page("lead-generation.html", "Data & Lead Lists | Projexian",
+        "Business data and lead lists from public records, building permits, new business filings, bids and contract awards. One-time lists or ongoing feeds.",
         f"""
 <div class="wrap"><div class="phead">
-  <div class="label rv">Lead Generation</div>
-  <h1 class="display rv">Better Intelligence. <em>More Meaningful Connections.</em></h1>
-  <p class="body rv">We help businesses find the customers most likely to buy, from commercial buyers to the prime contractors and agencies active in their market, and we deliver those prospects researched, qualified and ready for outreach.</p>
+  <div class="label rv">Data &amp; Lead Lists</div>
+  <h1 class="display rv">Know who to call <em>before your competitors do.</em></h1>
+  <p class="body rv">We pull data from public records, building permits, new business filings, bids and contract awards, clean it up, and deliver it as lists you can act on the same day. Get a single list or a fresh feed every week.</p>
+  <div class="ctas rv" style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:30px"><a class="btn" href="#inquiry">Request a Sample List</a><a class="link" href="#datasets">See the data we cover <span class="ar"></span></a></div>
 </div></div>
 <section class="band" style="height:min(62vh,600px)">
   <img src="img/archive-1600.jpg" srcset="img/archive-900.jpg 900w, img/archive-1600.jpg 1600w" sizes="100vw" alt="Rows of document boxes in an archive" loading="lazy">
   <span class="cap">Illustrative</span>
 </section>
+<section class="sec white" id="datasets"><div class="wrap">
+  <div class="head-row"><div class="label rv"><span class="n">01</span>The Data</div><h2 class="h2 rv">Data that points to <em>a buyer.</em></h2></div>
+  <div class="mkt rv">
+    <div><span class="n">i.</span><h3>Building permits</h3><p>New construction, remodels and tenant build-outs. Each one is a project that needs contractors, cleaners, security and suppliers.</p></div>
+    <div><span class="n">ii.</span><h3>New business filings</h3><p>Businesses that just opened and need everything: websites, insurance, payroll, signage and service vendors.</p></div>
+    <div><span class="n">iii.</span><h3>Public bids</h3><p>Open bids from cities, counties, school districts and federal agencies, sorted by trade and location.</p></div>
+    <div><span class="n">iv.</span><h3>Contract awards</h3><p>Who just won public work and will need subcontractors, equipment and supplies to deliver it.</p></div>
+    <div><span class="n">v.</span><h3>Industry lists</h3><p>Businesses in a trade and region, with the details you choose, such as size, website status and decision-maker.</p></div>
+    <div><span class="n">vi.</span><h3>Custom research</h3><p>Tell us the customer you want. We find where that data lives and build the list.</p></div>
+  </div>
+</div></section>
 <section class="sec"><div class="wrap">
-  <div class="head-row"><div class="label rv"><span class="n">01</span>Process</div><h2 class="h2 rv">From target market <em>to first conversation.</em></h2></div>
+  <div class="head-row"><div class="label rv"><span class="n">02</span>Process</div><h2 class="h2 rv">From target market <em>to first conversation.</em></h2></div>
   <div class="process rv">
     <div class="step"><div class="n">01</div><h3>Define</h3><p>We agree on your ideal customer: industry, size, geography, buying signals and the roles that make decisions.</p></div>
     <div class="step"><div class="n">02</div><h3>Research</h3><p>We build the prospect list from public records, procurement data, permits and industry sources.</p></div>
     <div class="step"><div class="n">03</div><h3>Qualify</h3><p>Each prospect is checked for fit and current activity, and verified contacts are added.</p></div>
-    <div class="step"><div class="n">04</div><h3>Deliver</h3><p>You receive organized leads with the context your team needs, on a schedule that fits your pipeline.</p></div>
+    <div class="step"><div class="n">04</div><h3>Deliver</h3><p>You get the list in Excel, CSV or your CRM, one time or on a weekly or monthly schedule.</p></div>
   </div>
 </div></section>
 <section class="sec white"><div class="wrap split">
-  <div style="grid-column:1/6" class="rv"><div class="label"><span class="n">02</span>What we provide</div><h2 class="h2" style="margin-top:18px">Leads built for <em>your market.</em></h2></div>
-  <div style="grid-column:7/13" class="rv"><ul class="items" style="margin-top:0"><li>B2B prospecting</li><li>Industry-specific research</li><li>Target market identification</li><li>Business contact research</li><li>Government contractor prospecting</li><li>Qualified lead generation</li><li>Business development support</li><li>Public bid and project monitoring</li></ul></div>
+  <div style="grid-column:1/6" class="rv"><div class="label"><span class="n">03</span>How you can buy</div><h2 class="h2" style="margin-top:18px">One list or <em>a steady feed.</em></h2><p class="body" style="margin-top:18px">Most clients start with one list to test it, then move to a weekly or monthly feed once it brings in work.</p></div>
+  <div style="grid-column:7/13" class="rv"><ul class="items" style="margin-top:0"><li>One-time custom lists</li><li>Weekly or monthly data feeds</li><li>Permit and bid alerts by trade and area</li><li>Business contact research</li><li>Government contractor prospecting</li><li>Delivered in Excel, CSV or your CRM</li><li>Duplicates and dead records removed</li><li>Free sample before you buy</li></ul></div>
 </div></section>
 <section class="sec" id="inquiry"><div class="wrap formwrap">
-  <div class="rv"><div class="label"><span class="n">03</span>Inquiry</div><h2 class="h2" style="margin-top:18px">Request lead generation <em>information.</em></h2><p class="body" style="margin-top:18px">Tell us about your business and the customers you want to reach. We will reply within one business day.</p>
+  <div class="rv"><div class="label"><span class="n">04</span>Inquiry</div><h2 class="h2" style="margin-top:18px">Request a <em>sample list.</em></h2><p class="body" style="margin-top:18px">Tell us about your business and the customers you want to reach. We will reply within one business day with a free sample.</p>
     <div class="side-info" style="margin-top:34px"><div><div class="k">Email</div><div class="v"><a href="mailto:{EMAIL}">{EMAIL}</a></div></div></div></div>
   <form class="f rv" action="{FORM_ACTION}" method="POST">
-    {form_hidden("Lead generation inquiry · projexian.com")}
+    {form_hidden("Data & lead list inquiry · projexian.com")}
     <div class="fld"><label for="lg-name">Full name <i>*</i></label><input id="lg-name" name="Full name" autocomplete="name" required></div>
     <div class="fld"><label for="lg-co">Company <i>*</i></label><input id="lg-co" name="Company" autocomplete="organization" required></div>
     <div class="fld"><label for="lg-email">Business email <i>*</i></label><input id="lg-email" type="email" name="email" autocomplete="email" required></div>
     <div class="fld"><label for="lg-phone">Phone number</label><input id="lg-phone" type="tel" name="Phone" autocomplete="tel"></div>
     <div class="fld"><label for="lg-ind">Industry <i>*</i></label><input id="lg-ind" name="Industry" required></div>
     <div class="fld"><label for="lg-target">Target market <i>*</i></label><input id="lg-target" name="Target market" placeholder="e.g. general contractors in Texas" required></div>
-    <div class="fld"><label for="lg-type">Type of leads needed <i>*</i></label><select id="lg-type" name="Type of leads" required><option value="">Select</option><option>Commercial businesses (B2B)</option><option>Government contractors / primes</option><option>Government agencies</option><option>Construction projects &amp; build-outs</option><option>Public bids in my trade</option><option>Other</option></select></div>
-    <div class="fld"><label for="lg-vol">Estimated monthly leads</label><select id="lg-vol" name="Monthly leads"><option value="">Select</option><option>Fewer than 50</option><option>50–150</option><option>150–500</option><option>500+</option><option>Not sure yet</option></select></div>
+    <div class="fld"><label for="lg-type">Data needed <i>*</i></label><select id="lg-type" name="Data needed" required><option value="">Select</option><option>Building permits &amp; new construction</option><option>New business filings</option><option>Commercial businesses (B2B)</option><option>Government contractors / primes</option><option>Government agencies</option><option>Construction projects &amp; build-outs</option><option>Public bids in my trade</option><option>Other</option></select></div>
+    <div class="fld"><label for="lg-vol">Records per month</label><select id="lg-vol" name="Monthly leads"><option value="">Select</option><option>Fewer than 50</option><option>50–150</option><option>150–500</option><option>500+</option><option>Not sure yet</option></select></div>
     <div class="fld full"><label for="lg-more">Additional information</label><textarea id="lg-more" name="Additional information"></textarea></div>
     <label class="consent"><input type="checkbox" name="Consent" value="Yes" required><span>I agree to the <a href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Notice</a>, and that Projexian may use the information I provide to respond to this inquiry. <i style="color:var(--brass);font-style:normal">*</i></span></label>
     <label class="consent"><input type="checkbox" name="Updates" value="Yes"><span>Send me occasional updates about Projexian services. Optional; you can unsubscribe at any time.</span></label>
@@ -593,14 +626,74 @@ def build():
 </div></section>
 """)
 
+    # ---------------- WEBSITES ----------------
+    pages["websites.html"] = page("websites.html", "Website Design & Care for Small Businesses and Funeral Homes | Projexian",
+        "Projexian builds, hosts and maintains websites for small businesses and funeral homes for one monthly fee, with Spanish versions, online pre-planning, text alerts and a free homepage preview.",
+        f"""
+<div class="wrap"><div class="phead">
+  <div class="label rv">Website Design &amp; Care</div>
+  <h1 class="display rv">A website that works <em>as hard as you do.</em></h1>
+  <p class="body rv">We build new websites for businesses with an outdated site or none at all, then host them, update them and keep them running. You get one monthly fee and one person to call. Before you pay anything, we build you a free homepage preview.</p>
+  <div class="ctas rv" style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:30px"><a class="btn" href="#inquiry">Get a Free Homepage Preview</a><a class="link" href="#funeral-homes">Websites for funeral homes <span class="ar"></span></a></div>
+</div></div>
+
+<section class="sec white"><div class="wrap">
+  <div class="head-row"><div class="label rv"><span class="n">01</span>What's included</div><h2 class="h2 rv">Everything handled, <em>one monthly fee.</em></h2></div>
+  <div class="mkt rv">
+    <div><span class="n">i.</span><h3>Design &amp; build</h3><p>A custom site built around your business, designed for phones first and fast to load.</p></div>
+    <div><span class="n">ii.</span><h3>Hosting &amp; security</h3><p>Hosting, SSL, backups and security updates are part of the monthly fee. No separate bills.</p></div>
+    <div><span class="n">iii.</span><h3>Updates on request</h3><p>Send us new photos, prices or hours and we make the change. No logins to remember.</p></div>
+    <div><span class="n">iv.</span><h3>English &amp; Spanish</h3><p>A language toggle so every visitor can read your site, or whatever language your community speaks.</p></div>
+    <div><span class="n">v.</span><h3>Forms, texts &amp; reminders</h3><p>Contact and booking forms, text alerts and email reminders that keep customers coming back.</p></div>
+    <div><span class="n">vi.</span><h3>Found on search</h3><p>Local search setup and your business profile, so people nearby find you first.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="funeral-homes"><div class="wrap split">
+  <div style="grid-column:1/6" class="rv"><div class="label"><span class="n">02</span>Funeral homes</div><h2 class="h2" style="margin-top:18px">Built for families, <em>and for your business.</em></h2>
+    <p class="body" style="margin-top:18px">Families find service times, directions and obituaries on their phones, often from a link shared on Facebook. We build funeral home sites that are calm, clear and easy to use in a hard week, with features that bring in pre-need business.</p>
+    <ul class="items" style="grid-template-columns:1fr"><li><span><b>English and Spanish.</b> Every page in both languages with one tap.</span></li><li><span><b>Pre-planning portal.</b> Families save their wishes online at their own pace, and every saved plan comes to you as a lead.</span></li><li><span><b>Text alerts.</b> Service times, livestream links and changes sent to family and guests in one step.</span></li><li><span><b>Anniversary reminders.</b> Opt-in notes on the one-year date that keep you in touch with families.</span></li><li><span><b>Obituaries that travel.</b> Easy to find, easy to share and built to look right on Facebook.</span></li></ul>
+    <a class="btn" style="margin-top:30px" href="#inquiry">See a Preview for Your Funeral Home</a></div>
+  <div style="grid-column:7/13" class="rv">{MOCK}</div>
+</div></section>
+
+<section class="sec white"><div class="wrap">
+  <div class="head-row"><div class="label rv"><span class="n">03</span>How it works</div><h2 class="h2 rv">Live in about <em>two weeks.</em></h2></div>
+  <div class="process rv">
+    <div class="step"><div class="n">01</div><h3>Preview</h3><p>We build a free homepage preview using your current site, logo and photos.</p></div>
+    <div class="step"><div class="n">02</div><h3>Build</h3><p>Once you say go, we build the full site in about one to two weeks.</p></div>
+    <div class="step"><div class="n">03</div><h3>Launch</h3><p>We move your domain, set up email forms and search, and take the site live.</p></div>
+    <div class="step"><div class="n">04</div><h3>Look after</h3><p>Hosting, updates and fixes are covered by your monthly fee.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="inquiry"><div class="wrap formwrap">
+  <div class="rv"><div class="label"><span class="n">04</span>Free preview</div><h2 class="h2" style="margin-top:18px">Get a free <em>homepage preview.</em></h2><p class="body" style="margin-top:18px">Tell us about your business and send your current website if you have one. We will reply within one business day.</p>
+    <div class="side-info" style="margin-top:34px"><div><div class="k">Email</div><div class="v"><a href="mailto:{EMAIL}">{EMAIL}</a></div></div></div></div>
+  <form class="f rv" action="{FORM_ACTION}" method="POST">
+    {form_hidden("Website preview request · projexian.com")}
+    <div class="fld"><label for="w-name">Full name <i>*</i></label><input id="w-name" name="Full name" autocomplete="name" required></div>
+    <div class="fld"><label for="w-co">Business name <i>*</i></label><input id="w-co" name="Business" autocomplete="organization" required></div>
+    <div class="fld"><label for="w-email">Business email <i>*</i></label><input id="w-email" type="email" name="email" autocomplete="email" required></div>
+    <div class="fld"><label for="w-phone">Phone number</label><input id="w-phone" type="tel" name="Phone" autocomplete="tel"></div>
+    <div class="fld"><label for="w-type">Type of business <i>*</i></label><select id="w-type" name="Type of business" required><option value="">Select</option><option>Funeral home</option><option>Contractor or trade</option><option>Restaurant or retail</option><option>Professional services</option><option>Other</option></select></div>
+    <div class="fld"><label for="w-url">Current website</label><input id="w-url" name="Current website" placeholder="Leave blank if you don't have one"></div>
+    <div class="fld full"><label for="w-more">What do you want the site to do?</label><textarea id="w-more" name="Goals"></textarea></div>
+    <label class="consent"><input type="checkbox" name="Consent" value="Yes" required><span>I agree to the <a href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Notice</a>, and that Projexian may use the information I provide to respond to this inquiry. <i style="color:var(--brass);font-style:normal">*</i></span></label>
+    <div class="fld full"><button class="btn" type="submit">Request My Preview <span aria-hidden="true">→</span></button></div>
+    <p class="privacy">We use your information only to respond to your inquiry. We do not sell or share it. Submissions are delivered by our form provider, FormSubmit. See our <a href="privacy.html">privacy notice</a>.</p>
+  </form>
+</div></section>
+""")
+
     # ---------------- CONTACT ----------------
     pages["contact.html"] = page("contact.html", "Contact | Projexian",
-        "Contact Projexian about government contracting support, lead generation, partnerships or procurement research.",
+        "Contact Projexian about a new website, data and lead lists, government contracting support or partnerships.",
         f"""
 <div class="wrap"><div class="phead">
   <div class="label rv">Contact</div>
-  <h1 class="display rv">Let's Discuss Your <em>Next Opportunity.</em></h1>
-  <p class="body rv">Whether you are preparing a first bid, looking for partners or need research on a market, start here. We reply within one business day.</p>
+  <h1 class="display rv">Let's talk about <em>your business.</em></h1>
+  <p class="body rv">Whether you need a new website, a list of new customers or help with a bid, start here. We reply within one business day.</p>
 </div></div>
 <section class="sec" style="padding-top:0"><div class="wrap formwrap">
   <div class="rv">
@@ -616,7 +709,7 @@ def build():
     <div class="fld"><label for="c-co">Company name <i>*</i></label><input id="c-co" name="Company" autocomplete="organization" required></div>
     <div class="fld"><label for="c-email">Business email <i>*</i></label><input id="c-email" type="email" name="email" autocomplete="email" required></div>
     <div class="fld"><label for="c-phone">Phone number</label><input id="c-phone" type="tel" name="Phone" autocomplete="tel"></div>
-    <div class="fld"><label for="c-svc">Service requested <i>*</i></label><select id="c-svc" name="Service requested" required><option value="">Select</option><option value="Government contracting support" data-topic="contracting">Government contracting support</option><option value="Lead generation" data-topic="leads">Lead generation</option><option value="Subcontracting and partnerships" data-topic="partnerships">Subcontracting and partnerships</option><option value="Teaming with a prime" data-topic="teaming">Teaming with a prime</option><option value="Procurement research" data-topic="research">Procurement research</option><option value="Business development" data-topic="bd">Business development</option><option value="Other">Other</option></select></div>
+    <div class="fld"><label for="c-svc">Service requested <i>*</i></label><select id="c-svc" name="Service requested" required><option value="">Select</option><option value="Website design and care" data-topic="web">Website design and care</option><option value="Data and lead lists" data-topic="leads">Data and lead lists</option><option value="Government contracting support" data-topic="contracting">Government contracting support</option><option value="Subcontracting and partnerships" data-topic="partnerships">Subcontracting and partnerships</option><option value="Teaming with a prime" data-topic="teaming">Teaming with a prime</option><option value="Procurement research" data-topic="research">Procurement research</option><option value="Business development" data-topic="bd">Business development</option><option value="Other">Other</option></select></div>
     <div class="fld"><label for="c-ind">Industry</label><select id="c-ind" name="Industry"><option value="">Select</option>{"".join(f'<option value="{n}" data-slug="{s}">{n}</option>' for s, n, *_ in INDUSTRIES)}<option>Other</option></select></div>
     <div class="fld full"><label for="c-desc">Project description <i>*</i></label><textarea id="c-desc" name="Project description" required></textarea></div>
     <div class="fld full"><label for="c-more">Additional comments</label><textarea id="c-more" name="Additional comments" style="min-height:80px"></textarea></div>
