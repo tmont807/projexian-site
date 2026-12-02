@@ -293,10 +293,8 @@ def build():
 <section class="sec"><div class="wrap grid12 intro">
   <div class="label rv"><span class="n">01</span>The Firm</div>
   <p class="lead rv">Most small businesses lose customers before the phone ever rings, to an old website or to not knowing who to call. We fix both: a modern site that we build and look after, and the data that tells you exactly who to reach next.</p>
-  <div class="facts rv">
-    <div class="fact"><div class="k">Coverage</div><div class="v">Nationwide</div><div class="d">All 50 states and U.S. territories</div></div>
+  <div class="facts rv" style="grid-template-columns:1fr">
     <div class="fact"><div class="k">Focus</div><div class="v">Websites &amp; data</div><div class="d">Built, hosted and kept current for you</div></div>
-    <div class="fact"><div class="k">Structure</div><div class="v">Small business</div><div class="d">Active SAM.gov entity registration</div></div>
   </div>
 </div></section>
 
@@ -514,9 +512,8 @@ def build():
 <section class="sec"><div class="wrap grid12 intro">
   <div class="label rv"><span class="n">01</span>Company Overview</div>
   <p class="lead rv">We combine daily market research with hands-on contracting work. That means we see what agencies are buying, understand how they buy it, and know which businesses are positioned to deliver.</p>
-  <div class="facts rv">
+  <div class="facts rv" style="grid-template-columns:1fr 1fr">
     <div class="fact"><div class="k">Legal name</div><div class="v">Projexian LLC</div><div class="d">Limited liability company</div></div>
-    <div class="fact"><div class="k">Coverage</div><div class="v">Nationwide</div><div class="d">All 50 states and U.S. territories</div></div>
     <div class="fact"><div class="k">Registration</div><div class="v">SAM.gov · Active</div><div class="d">UEI MAVQJ6NPEL59 · CAGE 25TN9</div></div>
   </div>
 </div></section>
