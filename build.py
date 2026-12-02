@@ -281,7 +281,7 @@ def build():
     <div>
       <div class="label rv">Websites · Data &amp; Lead Lists · Government Contracting</div>
       <h1 class="display rv">Get Found. <em>Get Customers.</em></h1>
-      <p class="sub rv">We build and run websites for small businesses, and we supply the business data and lead lists that bring in new customers. One monthly fee, no tech headaches.</p>
+      <p class="sub rv">We build and run websites for small businesses, and we supply the business data and lead lists that bring in new customers. No tech headaches.</p>
       <div class="ctas rv"><a class="btn" href="websites.html">See Website Services <span aria-hidden="true">→</span></a><a class="link" href="lead-generation.html">Get Data &amp; Lead Lists <span class="ar" aria-hidden="true"></span></a></div>
     </div>
     <div class="meta rv"><span><b>SAM.gov</b> Active</span><span><b>UEI</b> MAVQJ6NPEL59</span><span><b>CAGE</b> 25TN9</span></div>
@@ -295,7 +295,7 @@ def build():
   <p class="lead rv">Most small businesses lose customers before the phone ever rings, to an old website or to not knowing who to call. We fix both: a modern site that we build and look after, and the data that tells you exactly who to reach next.</p>
   <div class="facts rv">
     <div class="fact"><div class="k">Coverage</div><div class="v">Nationwide</div><div class="d">All 50 states and U.S. territories</div></div>
-    <div class="fact"><div class="k">Focus</div><div class="v">Websites &amp; data</div><div class="d">Built, hosted and kept current for one monthly fee</div></div>
+    <div class="fact"><div class="k">Focus</div><div class="v">Websites &amp; data</div><div class="d">Built, hosted and kept current for you</div></div>
     <div class="fact"><div class="k">Structure</div><div class="v">Small business</div><div class="d">Active SAM.gov entity registration</div></div>
   </div>
 </div></section>
@@ -303,7 +303,7 @@ def build():
 <section class="sec dark"><div class="wrap">
   <div class="head-row"><div class="label rv"><span class="n">02</span>Services</div><h2 class="h2 rv">What we do, <em>starting with what matters most.</em></h2></div>
   <div class="svc-list">
-    <a class="svc-row rv" href="websites.html"><span class="num">01</span><h3>Website Design &amp; Care</h3><p>New sites for businesses with an outdated site or none. Built, hosted, updated and supported for one monthly fee.</p><span class="peek">{img("modern", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
+    <a class="svc-row rv" href="websites.html"><span class="num">01</span><h3>Website Design &amp; Care</h3><p>New sites for businesses with an outdated site or none. Built, hosted, updated and supported by us.</p><span class="peek">{img("modern", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
     <a class="svc-row rv" href="lead-generation.html"><span class="num">02</span><h3>Data &amp; Lead Lists</h3><p>Business, permit, bid and contract data turned into ready-to-call lists, one time or on a schedule.</p><span class="peek">{img("archive", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
     <a class="svc-row rv" href="services.html#government-contracting"><span class="num">03</span><h3>Government Contracting</h3><p>Procurement support, opportunity research, bids, proposals and contract administration.</p><span class="peek">{img("courthouse", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
     <a class="svc-row rv" href="services.html#business-development"><span class="num">04</span><h3>Business Development</h3><p>Partnerships, prime and subcontractor relationships, market and industry research.</p><span class="peek">{img("boardroom", "")[len('<figure class="photo ">'):-len('</figure>')]}</span><span class="ar" aria-hidden="true"></span></a>
@@ -387,7 +387,7 @@ def build():
   <p class="body rv">Our two main services are websites and data. We build and run the site that makes your business look as good as it is, and we supply the lists that tell you who to call next. For businesses that sell to government, we also help find and win contracts.</p>
 </div></div>
 {svc("websites", "01", "Website Design", "&amp; Care.",
-     "A website is often the first impression a customer gets, and many small businesses are stuck with one that is slow, dated or hard to use on a phone. We build a new site, host it, keep it updated and fix anything that breaks, all for one monthly fee.",
+     "A website is often the first impression a customer gets, and many small businesses are stuck with one that is slow, dated or hard to use on a phone. We build a new site, host it, keep it updated and fix anything that breaks, all in one service.",
      ["Custom design, mobile first", "Hosting, security and backups included", "Content updates when you need them", "English and Spanish versions", "Online forms, booking and pre-planning", "Text alerts and email reminders", "Local search setup so customers find you", "A free homepage preview before you commit"],
      MOCK, "", False,
      '<div style="margin-top:30px;display:flex;gap:18px;flex-wrap:wrap;align-items:center"><a class="btn" href="websites.html">See Website Services</a><a class="link" href="websites.html#funeral-homes">Websites for funeral homes <span class="ar"></span></a></div>')}
@@ -602,7 +602,7 @@ def build():
 </div></section>
 <section class="sec white"><div class="wrap split">
   <div style="grid-column:1/6" class="rv"><div class="label"><span class="n">03</span>How you can buy</div><h2 class="h2" style="margin-top:18px">One list or <em>a steady feed.</em></h2><p class="body" style="margin-top:18px">Most clients start with one list to test it, then move to a weekly or monthly feed once it brings in work.</p></div>
-  <div style="grid-column:7/13" class="rv"><ul class="items" style="margin-top:0"><li>One-time custom lists</li><li>Weekly or monthly data feeds</li><li>Permit and bid alerts by trade and area</li><li>Business contact research</li><li>Government contractor prospecting</li><li>Delivered in Excel, CSV or your CRM</li><li>Duplicates and dead records removed</li><li>Free sample before you buy</li></ul></div>
+  <div style="grid-column:7/13" class="rv"><ul class="items" style="margin-top:0"><li>One-time custom lists</li><li>Weekly or monthly data feeds</li><li>Permit and bid alerts by trade and area</li><li>Business contact research</li><li>Government contractor prospecting</li><li>Delivered in Excel, CSV or your CRM</li><li>Duplicates and dead records removed</li><li>Free sample to start</li></ul></div>
 </div></section>
 <section class="sec" id="inquiry"><div class="wrap formwrap">
   <div class="rv"><div class="label"><span class="n">04</span>Inquiry</div><h2 class="h2" style="margin-top:18px">Request a <em>sample list.</em></h2><p class="body" style="margin-top:18px">Tell us about your business and the customers you want to reach. We will reply within one business day with a free sample.</p>
@@ -628,20 +628,20 @@ def build():
 
     # ---------------- WEBSITES ----------------
     pages["websites.html"] = page("websites.html", "Website Design & Care for Small Businesses and Funeral Homes | Projexian",
-        "Projexian builds, hosts and maintains websites for small businesses and funeral homes for one monthly fee, with Spanish versions, online pre-planning, text alerts and a free homepage preview.",
+        "Projexian builds, hosts and maintains websites for small businesses and funeral homes with Spanish versions, online pre-planning, text alerts and a free homepage preview.",
         f"""
 <div class="wrap"><div class="phead">
   <div class="label rv">Website Design &amp; Care</div>
   <h1 class="display rv">A website that works <em>as hard as you do.</em></h1>
-  <p class="body rv">We build new websites for businesses with an outdated site or none at all, then host them, update them and keep them running. You get one monthly fee and one person to call. Before you pay anything, we build you a free homepage preview.</p>
+  <p class="body rv">We build new websites for businesses with an outdated site or none at all, then host them, update them and keep them running. You get one person to call for everything. Before you commit, we build you a free homepage preview.</p>
   <div class="ctas rv" style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:30px"><a class="btn" href="#inquiry">Get a Free Homepage Preview</a><a class="link" href="#funeral-homes">Websites for funeral homes <span class="ar"></span></a></div>
 </div></div>
 
 <section class="sec white"><div class="wrap">
-  <div class="head-row"><div class="label rv"><span class="n">01</span>What's included</div><h2 class="h2 rv">Everything handled, <em>one monthly fee.</em></h2></div>
+  <div class="head-row"><div class="label rv"><span class="n">01</span>What's included</div><h2 class="h2 rv">Everything <em>handled for you.</em></h2></div>
   <div class="mkt rv">
     <div><span class="n">i.</span><h3>Design &amp; build</h3><p>A custom site built around your business, designed for phones first and fast to load.</p></div>
-    <div><span class="n">ii.</span><h3>Hosting &amp; security</h3><p>Hosting, SSL, backups and security updates are part of the monthly fee. No separate bills.</p></div>
+    <div><span class="n">ii.</span><h3>Hosting &amp; security</h3><p>Hosting, SSL, backups and security updates are all handled for you.</p></div>
     <div><span class="n">iii.</span><h3>Updates on request</h3><p>Send us new photos, prices or hours and we make the change. No logins to remember.</p></div>
     <div><span class="n">iv.</span><h3>English &amp; Spanish</h3><p>A language toggle so every visitor can read your site, or whatever language your community speaks.</p></div>
     <div><span class="n">v.</span><h3>Forms, texts &amp; reminders</h3><p>Contact and booking forms, text alerts and email reminders that keep customers coming back.</p></div>
@@ -663,7 +663,7 @@ def build():
     <div class="step"><div class="n">01</div><h3>Preview</h3><p>We build a free homepage preview using your current site, logo and photos.</p></div>
     <div class="step"><div class="n">02</div><h3>Build</h3><p>Once you say go, we build the full site in about one to two weeks.</p></div>
     <div class="step"><div class="n">03</div><h3>Launch</h3><p>We move your domain, set up email forms and search, and take the site live.</p></div>
-    <div class="step"><div class="n">04</div><h3>Look after</h3><p>Hosting, updates and fixes are covered by your monthly fee.</p></div>
+    <div class="step"><div class="n">04</div><h3>Look after</h3><p>We handle hosting, updates and fixes from then on.</p></div>
   </div>
 </div></section>
 
